@@ -6,7 +6,7 @@
 /* ربط الصفحة بسيرفر Apps Script (بديل google.script.run) - نسخة محسّنة */
 (function(){
   var ENDPOINT='https://script.google.com/macros/s/AKfycbwqXT7nf_BRKlOr2AOfZPTqV0F25yo_Enklp8ozewm25XJxJYLTjoGGhfcTFCHkWwgzRQ/exec';
-  var FUNCS=['login','getOpen','submit','report','stats','search','reopen','addMaterial','matDay','deleteMaterial','matReport'];
+  var FUNCS=['login','names','getOpen','submit','report','stats','search','reopen','addMaterial','matDay','deleteMaterial','matReport'];
   function send(fn,args,ok,eb){
     var body=JSON.stringify({fn:fn,args:args});
     var done=false;
@@ -475,20 +475,21 @@ body.sc-login .wrap{padding-bottom:30px}
 var pin='', type='before', photo=null, kind='', num='', bOpen=true;
 var CUTMSG='تسجيل «قبل» اتقفل الساعة 10 الصبح. المتاح دلوقتي «بعد» بس، و«قبل» بيفتح الساعة 12 بعد نص الليل.',MSG_T='تسجيل «قبل» اتقفل الساعة 10 الصبح. المتاح دلوقتي «بعد» بس، و«قبل» بيفتح الساعة 12 بعد نص الليل.',MSG_F='تسجيل «قبل» مقفول يوم الجمعة كله. المتاح «بعد» بس، و«قبل» بيفتح السبت من الساعة 12 بعد نص الليل.';
 function showNote(){var m=$('msg');m.textContent=CUTMSG;m.className='err';m.style.display='block';}
-var NAMES=["احمد خلف الله","محمد هلالي","محمد المشد","عمر عبدالصمد","احمد الصناديدي","مصطفى حسنين"];
+var NAMES=[];
 var DG=['١','٢','٣','٤','٥','٦','٧','٨']; var D20=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠'];
 function $(i){return document.getElementById(i);}
 function show(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';}
 function fail(e){$('go').disabled=false;$('loginB').disabled=false;show(String(e.message||e).replace(/^Error:\s*/,''),false);}
-(function(){var s=$('name');s.innerHTML='<option value="">اختار اسمك</option>';NAMES.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o);});
- var prev=localStorage.getItem('obsName2')||'';if(NAMES.indexOf(prev)>=0)s.value=prev;
+function fillNames(list){NAMES=list||[];var s=$('name');s.innerHTML='<option value="">اختار اسمك</option>';NAMES.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o);});var prev=localStorage.getItem('obsName2')||'';if(NAMES.indexOf(prev)>=0)s.value=prev;}
+function loadNames(){google.script.run.withSuccessHandler(fillNames).withFailureHandler(function(){}).names(pin);}
+(function(){var s=$('name');s.innerHTML='<option value="">اختار اسمك</option>';
  var p=$('place');p.innerHTML='<option value="">اختار المكان</option>';[['عنبر',DG],['حمام',DG],['فصل',D20]].forEach(function(kk){kk[1].forEach(function(d){var o=document.createElement('option');o.value=kk[0]+' '+d;o.textContent=kk[0]+' '+d;p.appendChild(o);});});})();
 function drawNums(){var n=$('nums');n.innerHTML='';if(!kind)return;(kind=='فصل'?D20:DG).forEach(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;b.className=(num==d?'on':'');b.onclick=function(){num=d;$('place').value=kind+' '+d;drawNums();};n.appendChild(b);});}
 [].forEach.call(document.querySelectorAll('#kinds .chip'),function(c){c.onclick=function(){kind=c.getAttribute('data-k');num='';$('place').value='';[].forEach.call(document.querySelectorAll('#kinds .chip'),function(x){x.className='chip'+(x==c?' on':'');});drawNums();};});
 $('loginB').onclick=function(){
   pin=$('pin').value;$('loginB').disabled=true;
   google.script.run.withSuccessHandler(function(){
-    $('loginV').className='hide';$('formV').className='';$('msg').style.display='none';loadStats();window.goS&&goS('home');
+    $('loginV').className='hide';$('formV').className='';$('msg').style.display='none';loadNames();loadStats();window.goS&&goS('home');
   }).withFailureHandler(function(e){fail(e);alert(String(e.message||e).replace(/^Error:\s*/,''));}).login(pin);
 };
 function setType(t){
