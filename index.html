@@ -6,7 +6,7 @@
 /* ربط الصفحة بسيرفر Apps Script (بديل google.script.run) - نسخة محسّنة */
 (function(){
   var ENDPOINT='https://script.google.com/macros/s/AKfycbwqXT7nf_BRKlOr2AOfZPTqV0F25yo_Enklp8ozewm25XJxJYLTjoGGhfcTFCHkWwgzRQ/exec';
-  var FUNCS=['login','names','getOpen','submit','report','stats','search','reopen','addMaterial','matDay','deleteMaterial','matReport'];
+  var FUNCS=['login','names','getOpen','submit','report','stats','search','reopen','addMaterial','matDay','deleteMaterial','matReport','delObs','restoreObs','deletedList'];
   function send(fn,args,ok,eb){
     var body=JSON.stringify({fn:fn,args:args});
     var done=false;
