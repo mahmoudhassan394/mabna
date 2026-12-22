@@ -816,6 +816,7 @@ $('delYes').onclick=function(){
     setTimeout(function(){$('delM').style.display='none';},1500);
   }).withFailureHandler(function(e){$('delYes').disabled=false;msg.style.color='#b3261e';msg.textContent=String(e.message||e).replace(/^Error:\s*/,'');}).delObs(pin,{number:n,name:nm,code:code});
 };
+window.askDel=askDel;window.loadDel=loadDel;
 var S=['home','form','search','rep','mat','del'];
 window.curS='login';
 window.goS=function(s,noAuto){
