@@ -423,6 +423,7 @@ body.sc-login .wrap{padding-bottom:30px}
 <label for="sir2">رقم السرية</label><select id="sir2"><option value="">الكل</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>متخصصين</option></select>
 <div class="row"><button id="sgo" class="btn" type="button">بحث</button><button id="sclr" class="btn2" type="button">مسح</button></div>
 <div id="sres"></div>
+<button type="button" class="btn2" data-go="del" style="margin-top:14px;width:100%">الأرشيف (الملاحظات المحذوفة)</button>
 </details>
 </div>
 </div>
@@ -471,8 +472,27 @@ body.sc-login .wrap{padding-bottom:30px}
 </div>
 <div class="foot">ملاحظات مبنى واحد</div>
 </div>
+<div class="scr hide" id="s_del">
+<div class="shead"><button type="button" class="sb" data-go="home" aria-label="الرئيسية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button><h2>الأرشيف (المحذوفة)</h2><button type="button" class="sb" data-go="home" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div class="card">
+<p class="hint">الملاحظات المحذوفة بتفضل هنا لحد ما ترجعها. محتاج كود التقارير.</p>
+<label for="delP2">كود التقارير</label><input id="delP2" type="password" autocomplete="off">
+<button id="delLoad" class="btn" type="button" style="margin-top:12px">عرض المحذوفة</button>
+<div id="delAmsg" style="font-size:13px;margin-top:10px"></div>
+<div id="delList"></div>
+</div>
+</div>
 <nav id="nav" class="nav hide"><button type="button" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span>الرئيسية</span></button><button type="button" data-go="form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>تسجيل</span></button><button type="button" data-go="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>بحث</span></button><button type="button" data-go="rep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 20v-8M12 20V5M18 20v-12"/></svg><span>التقارير</span></button><button type="button" data-go="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>الصرف</span></button></nav>
 <div id="bar" class="bar hide"><div class="in"><button id="go" class="btn go" type="button">إرسال</button></div></div>
+<div id="delM" style="display:none;position:fixed;inset:0;background:rgba(10,20,40,.6);z-index:9999;align-items:center;justify-content:center;padding:14px">
+<div style="background:#fff;border-radius:16px;max-width:430px;width:100%;padding:16px;text-align:right;max-height:90vh;overflow:auto">
+<h3 id="delT" style="margin:0 0 8px;font-size:18px;color:#14213d">حذف الملحوظة</h3>
+<p style="font-size:13px;line-height:1.6;color:#5a6478;margin:0 0 12px">الحذف مش نهائي: الملحوظة بتتشال من كل القوايم والتقارير وبتروح «الأرشيف»، وصورها بتروح سلة الدرايف. تقدر ترجعها من الأرشيف في أي وقت.</p>
+<label for="delN">اسمك</label><select id="delN"></select>
+<label for="delP">كود التقارير (كود المدير)</label><input id="delP" type="password" autocomplete="off" placeholder="كود التقارير">
+<div id="delMsg" style="display:none;font-size:13px;margin:8px 0"></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button id="delYes" class="btn" type="button" style="flex:1;background:#b3261e">تأكيد الحذف</button><button id="delNo" class="btn2" type="button" style="flex:1">إلغاء</button></div>
+</div></div>
 <div id="ov" class="ov"><div class="tick"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h2 id="ovT"></h2><div class="num" id="ovN"></div><p id="ovS"></p><button id="ovB" class="btn" type="button">ملحوظة جديدة</button></div>
 <script>
 var pin='', type='before', photo=null, kind='', num='', bOpen=true;
@@ -481,6 +501,7 @@ function showNote(){var m=$('msg');m.textContent=CUTMSG;m.className='err';m.styl
 var NAMES=["احمد خلف الله","محمد هلالي","محمد المشد","عمر عبدالصمد","احمد الصناديدي","مصطفى حسنين"];
 var DG=['١','٢','٣','٤','٥','٦','٧','٨']; var D20=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠'];
 function $(i){return document.getElementById(i);}
+var DELCSS='margin-top:8px;margin-right:8px;font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid #b3261e;background:#fff;color:#b3261e;cursor:pointer';
 function show(t,ok){var m=$('msg');m.textContent=t;m.className=ok?'ok':'err';m.style.display='block';}
 function fail(e){$('go').disabled=false;$('loginB').disabled=false;show(String(e.message||e).replace(/^Error:\s*/,''),false);}
 (function(){var s=$('name');s.innerHTML='<option value="">اختار اسمك</option>';NAMES.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;s.appendChild(o);});
@@ -527,7 +548,7 @@ function renderOpen(){
     var r=document.createElement('button');r.type='button';r.className='myr'+(o.u?' u':'');
     var a=document.createElement('b');a.textContent='#'+o.n;var d=document.createElement('span');d.textContent=o.place+st+' - '+o.desc;
     r.appendChild(a);r.appendChild(d);
-    r.onclick=function(){s.value=o.n;[].forEach.call(box.children,function(x){x.className=x.className.replace(' on','');});r.className+=' on';};
+    r.onclick=function(){s.value=o.n;[].forEach.call(box.children,function(x){x.className=x.className.replace(' on','');});r.className+=' on';};var db3=document.createElement('button');db3.type='button';db3.textContent='حذف';db3.style.cssText=DELCSS;db3.onclick=function(ev){ev.stopPropagation();askDel(o.n);};r.appendChild(db3);
     box.appendChild(r);});
   info.appendChild(box);
   s.value=list[0].n;box.firstChild.className+=' on';
@@ -555,7 +576,7 @@ function drawRec(){var a=recs(),c=$('recC'),l=$('recL');l.innerHTML='';c.style.d
   a.forEach(function(r){var d=document.createElement('div');d.className='rec'+(r.u?' urg':'');
     d.innerHTML='<b></b><div><span class="t"></span><small></small></div><span class="tag"></span>';
     d.querySelector('b').textContent='#'+r.n;d.querySelector('.t').textContent=r.place;d.querySelector('small').textContent=r.time;
-    var g=d.querySelector('.tag');g.textContent=r.t=='before'?'قبل':'بعد';g.className='tag '+(r.t=='before'?'tb':'ta');if(r.u){g.style.marginRight='0';var uu=document.createElement('span');uu.className='tag tu';uu.textContent='عاجل';uu.style.marginRight='auto';d.insertBefore(uu,g);}l.appendChild(d);});}
+    var g=d.querySelector('.tag');g.textContent=r.t=='before'?'قبل':'بعد';g.className='tag '+(r.t=='before'?'tb':'ta');if(r.u){g.style.marginRight='0';var uu=document.createElement('span');uu.className='tag tu';uu.textContent='عاجل';uu.style.marginRight='auto';d.insertBefore(uu,g);}var db=document.createElement('button');db.type='button';db.textContent='حذف';db.style.cssText=DELCSS;db.onclick=function(ev){ev.stopPropagation();askDel(r.n);};d.appendChild(db);l.appendChild(d);});}
 drawRec();
 function done(r,placeTxt){var n=(r.n!==undefined?r.n:(String(r.msg).match(/\d+/)||[''])[0]);
   var b=(type=='before');$('ovT').textContent=b?'اتسجلت الملحوظة':'اتقفلت الملحوظة';$('ovN').textContent='#'+n;
@@ -647,6 +668,7 @@ function drawRes(r){var box=$('sres');box.innerHTML='';
     if(o.urg){var u=document.createElement('span');u.className='tag tu';u.textContent='عاجل';g.appendChild(u);}
     var s=document.createElement('span');s.className='tag '+(o.status=='منتهية'?'ta':'tb');s.textContent=o.status;g.appendChild(s);
     if(o.status=='منتهية'){var rb=document.createElement('button');rb.type='button';rb.textContent='إعادة فتح';rb.style.cssText='margin-top:8px;font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid #14213d;background:#fff;color:#14213d;cursor:pointer';rb.onclick=function(){reopenNote(o.n);};d.querySelector('div').appendChild(rb);}
+    var db2=document.createElement('button');db2.type='button';db2.textContent='حذف';db2.style.cssText=DELCSS;db2.onclick=function(){askDel(o.n);};d.querySelector('div').appendChild(db2);}
     box.appendChild(d);});}
 function srch(){var b=$('sgo');b.disabled=true;
   var f={sir:$('sir2').value,q:$('sq').value,from:$('sf').value,to:$('st2').value,g:$('sg').value,status:$('ss').value,urg:$('su').value};
@@ -743,7 +765,58 @@ $('vDel').onclick=clrV;$('vPick').onclick=function(){$('vFile').click();};
 </script>
 <script>
 (function(){
-var S=['home','form','search','rep','mat'];
+function askDel(n){
+  $('delT').textContent='حذف الملحوظة #'+n;
+  var s=$('delN');
+  if(!s.options.length){s.innerHTML='<option value="">اختار اسمك</option>';NAMES.forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;s.appendChild(o);});}
+  var nm=$('name').value;if(nm)s.value=nm;
+  $('delP').value='';$('delMsg').style.display='none';$('delM').style.display='flex';$('delM').setAttribute('data-n',n);
+}
+function loadDel(){
+  var code=$('delP2').value,box=$('delList'),m=$('delAmsg');box.innerHTML='';
+  if(!code){m.style.color='#b3261e';m.textContent='اكتب كود التقارير الأول.';return;}
+  m.style.color='#14213d';m.textContent='جاري التحميل...';
+  google.script.run.withSuccessHandler(function(list){
+    m.textContent='';box.innerHTML='';
+    if(!list||!list.length){box.innerHTML='<div class="hint">مفيش ملاحظات محذوفة.</div>';return;}
+    list.forEach(function(o){
+      var d=document.createElement('div');d.className='rec';
+      d.innerHTML='<b></b><div><span class="t"></span><small class="d1"></small><small class="d2"></small></div>';
+      d.querySelector('b').textContent='#'+o.n;
+      d.querySelector('.t').textContent=o.place+(o.sir?' - سرية '+o.sir:'')+(o.urg?' - عاجل':'');
+      d.querySelector('.d1').textContent=o.desc;
+      d.querySelector('.d2').textContent='حذفها: '+(o.by||'—')+' · '+(o.at||'');
+      var rb=document.createElement('button');rb.type='button';rb.textContent='استرجاع';rb.style.cssText='margin-top:8px;font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid #14213d;background:#fff;color:#14213d;cursor:pointer';
+      rb.onclick=function(){
+        if(!confirm('استرجاع الملحوظة #'+o.n+'؟ هترجع زي ما كانت.'))return;
+        rb.disabled=true;rb.textContent='جاري...';
+        google.script.run.withSuccessHandler(function(r){alert(r&&r.msg?r.msg:'رجعت');loadDel();loadStats();})
+          .withFailureHandler(function(e){rb.disabled=false;rb.textContent='استرجاع';alert(String(e.message||e).replace(/^Error:\s*/,''));})
+          .restoreObs(pin,{number:o.n,code:$('delP2').value});
+      };
+      d.querySelector('div').appendChild(rb);
+      box.appendChild(d);
+    });
+  }).withFailureHandler(function(e){m.style.color='#b3261e';m.textContent=String(e.message||e).replace(/^Error:\s*/,'');}).deletedList(pin,code);
+}
+$('delNo').onclick=function(){$('delM').style.display='none';};
+$('delLoad').onclick=loadDel;
+$('delYes').onclick=function(){
+  var n=Number($('delM').getAttribute('data-n')),nm=$('delN').value,code=$('delP').value;
+  var msg=$('delMsg');msg.style.display='block';
+  if(!nm){msg.style.color='#b3261e';msg.textContent='اختار اسمك.';return;}
+  if(!code){msg.style.color='#b3261e';msg.textContent='اكتب كود التقارير.';return;}
+  if(!confirm('متأكد إنك عايز تحذف الملحوظة #'+n+'؟\nهتتشال من القوايم والتقارير وتنقل للأرشيف، وصورها هتتحول لسلة الدرايف.'))return;
+  $('delYes').disabled=true;msg.style.color='#14213d';msg.textContent='جاري الحذف...';
+  google.script.run.withSuccessHandler(function(r){
+    $('delYes').disabled=false;msg.style.color='#12805c';msg.textContent=r&&r.msg?r.msg:('اتحذفت #'+n);
+    var a=recs().filter(function(x){return Number(x.n)!==n;});localStorage.setItem('obsRecent2',JSON.stringify(a));drawRec();
+    if(window.curS=='search')srch();
+    loadStats();
+    setTimeout(function(){$('delM').style.display='none';},1500);
+  }).withFailureHandler(function(e){$('delYes').disabled=false;msg.style.color='#b3261e';msg.textContent=String(e.message||e).replace(/^Error:\s*/,'');}).delObs(pin,{number:n,name:nm,code:code});
+};
+var S=['home','form','search','rep','mat','del'];
 window.curS='login';
 window.goS=function(s,noAuto){
  window.curS=s;
