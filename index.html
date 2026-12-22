@@ -668,7 +668,7 @@ function drawRes(r){var box=$('sres');box.innerHTML='';
     if(o.urg){var u=document.createElement('span');u.className='tag tu';u.textContent='عاجل';g.appendChild(u);}
     var s=document.createElement('span');s.className='tag '+(o.status=='منتهية'?'ta':'tb');s.textContent=o.status;g.appendChild(s);
     if(o.status=='منتهية'){var rb=document.createElement('button');rb.type='button';rb.textContent='إعادة فتح';rb.style.cssText='margin-top:8px;font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:8px;border:1px solid #14213d;background:#fff;color:#14213d;cursor:pointer';rb.onclick=function(){reopenNote(o.n);};d.querySelector('div').appendChild(rb);}
-    var db2=document.createElement('button');db2.type='button';db2.textContent='حذف';db2.style.cssText=DELCSS;db2.onclick=function(){askDel(o.n);};d.querySelector('div').appendChild(db2);}
+    var db2=document.createElement('button');db2.type='button';db2.textContent='حذف';db2.style.cssText=DELCSS;db2.onclick=function(){askDel(o.n);};d.querySelector('div').appendChild(db2);
     box.appendChild(d);});}
 function srch(){var b=$('sgo');b.disabled=true;
   var f={sir:$('sir2').value,q:$('sq').value,from:$('sf').value,to:$('st2').value,g:$('sg').value,status:$('ss').value,urg:$('su').value};
